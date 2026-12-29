@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+# Codex — исключаем локальные секреты из Git.
+.env
+
+# shiiii
+src/fucking_hell
