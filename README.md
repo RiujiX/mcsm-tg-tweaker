@@ -106,7 +106,7 @@ For example, select a Minecraft instance, choose **Выполнить коман
 [22:35:29] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 1000
 ```
 
-The bot requests the shared log with `size=512B` about 150 ms after sending the command. The excerpt may contain unrelated events or omit a delayed response. Check the server state before repeating a command.
+About 150 ms after sending a command, the bot reads the last 10 KB of the shared log. It shows the most recent matching `> command` line with up to three lines on either side. If the command is missing, it shows the last six lines. The excerpt may contain unrelated events or omit a delayed response. Check the server state before repeating a command.
 
 ## Troubleshooting
 

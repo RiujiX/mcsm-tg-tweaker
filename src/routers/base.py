@@ -9,7 +9,7 @@ from src.sdk import MCSSDK
 
 from config import INSTANCE_STRINGS
 from . import instance_status  # Codex — фоновые обновления карточек.
-from src.console_log import clean_console_log
+from src.console_log import command_excerpt
 from src.keyboards.base import BuildInstanceKeyboard, BuildInstanceManagerKeyboard
 from src.routers.states import BaseStates
 
@@ -90,10 +90,10 @@ async def handle_console_command(message: Message, state: FSMContext, bot: Bot):
     # Но нормальное решение слишком сложное для этого мини проекта, там идет разброс от доступа по RCON, что сильно идет в разрез задуманной простоты этого инструмента,
     # вплоть до sendRichMessageDraft и MiniApp на вебсокетах реализации с стримингом консоли. Зачем? Чтобы опку выдать? ахвахв.
     await asyncio.sleep(0.15)
-    shortlog = await MCSSDK.GetConsoleLog(instance_uuid, limit="512B")
-    # Codex добавил очистку лога и его вывод в копируемом блоке кода.
-    log = clean_console_log(shortlog.get("data") or "") or "Лог пуст"
-    
+    # Codex — из последних 10 КБ показываем только контекст команды.
+    response = await MCSSDK.GetConsoleLog(instance_uuid, limit="10KB")
+    log = command_excerpt(response.get("data") or "", command)
+
     Instance = await MCSSDK.GetInstance(instance_uuid)
     await message.answer(
         f"Команда отправлена на сервер.\n"
