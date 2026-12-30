@@ -71,6 +71,7 @@ async def handle_console_command(message: Message, state: FSMContext, bot: Bot):
     instance_uuid = data.get("instance_uuid")
     old_msg = data.get("msg")
     await old_msg.delete()
+    await state.clear()
 
     keyboard = InlineKeyboardBuilder()
     keyboard.add(InlineKeyboardButton(text="Назад", callback_data=f"instance:{instance_uuid}"))

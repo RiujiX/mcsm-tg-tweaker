@@ -1,17 +1,15 @@
 [project]
-name = "fucking-hell"
+name = "mcsm-tg-tweaker"
 version = "0.1.0"
-description = "Add your description here"
+description = "A Telegram bot for managing MCSManager instances"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "aiogram>=3.34.0",
+    "python-dotenv>=1.2.5",
     "termcolor>=3.4.0",
 ]
 
-[project.scripts]
-fucking-hell = "fucking_hell:main"
-
-[build-system]
-requires = ["uv_build>=0.14.0,<0.15.0"]
-build-backend = "uv_build"
+[tool.uv]
+# Codex — run main.py directly without building a distribution.
+package = false

@@ -35,14 +35,13 @@ You will need [uv](https://docs.astral.sh/uv/), a Telegram bot token from [@BotF
 
 ### 1. Install dependencies
 
-Run these commands from the repository root. The project selects Python 3.14 through [`.python-version`](.python-version).
+Run this command from the repository root. The project selects Python 3.14 through [`.python-version`](.python-version).
 
 ```bash
-uv sync --locked --no-install-project
-uv pip install python-dotenv
+uv sync --locked
 ```
 
-These instructions run the bot from source. The second command installs the environment file loader, which is currently absent from `uv.lock`.
+The bot runs directly from source. uv installs the dependencies listed in `uv.lock`.
 
 ### 2. Configure the panel connection
 
@@ -84,7 +83,7 @@ INSTANCE_STRINGS: list[str] = ["0123456789abcdef0123456789abcdef"]
 ### 4. Start the bot
 
 ```bash
-uv run --no-sync main.py
+uv run main.py
 ```
 
 Send `/start` in a private chat with the bot. Restart the process after changing `.env` or `config.py`.
@@ -121,7 +120,7 @@ The bot requests the shared log with `size=512B` about 150 ms after sending the 
 ## Tests
 
 ```bash
-uv run --no-sync python -m unittest discover -s tests -v
+uv run python -m unittest discover -s tests -v
 ```
 
 The [test suite](tests/test_instance_status.py) simulates Telegram and MCSManager responses to cover long transitions, duplicate button presses, cancellation, timeouts, and recovery from network errors. It runs without live credentials or a game server.

@@ -8,8 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
-# Codex — исключаем локальные секреты из Git.
 .env
+.vscode
 
-# shiiii
-src/fucking_hell
+# Local presentation
+/wrapped-2026/

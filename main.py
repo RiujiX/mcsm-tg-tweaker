@@ -1,6 +1,7 @@
 import asyncio
 
-from dotenv import load_dotenv  # Codex
+from dotenv import load_dotenv
+from src.sdk import MCSSDK  # Codex
 from config import Settings
 from src.routers import master_router
 
@@ -13,8 +14,11 @@ async def run():
     bot = Bot(token=Settings.bot_token, default=DefaultBotProperties(parse_mode="HTML"))
     dp = Dispatcher()
     dp.include_router(master_router)
-    await bot(DeleteWebhook(drop_pending_updates=True))
-    await dp.start_polling(bot)
+    try:
+        await bot(DeleteWebhook(drop_pending_updates=True))
+        await dp.start_polling(bot)
+    finally:
+        await MCSSDK.close()
 
 if __name__ == "__main__":
     asyncio.run(run())  # Codex
