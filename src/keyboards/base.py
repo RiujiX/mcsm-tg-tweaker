@@ -21,7 +21,7 @@ async def BuildInstanceManagerKeyboard(instance: InstanceDetail):
     match instance._status:
         case 3:
             keyboard.row(InlineKeyboardButton(text="🔴 Остановить", callback_data=f"exec:{instance.instanceUuid}:stop"))
-        # Codex — переходные кнопки повторно запрашивают статус без команды управления.
+        # Переходные кнопки повторно запрашивают статус без команды управления.
         case 2:
             keyboard.row(InlineKeyboardButton(text="🟡 Запуск... 🔄", callback_data=f"instance:{instance.instanceUuid}"))
         case 1:

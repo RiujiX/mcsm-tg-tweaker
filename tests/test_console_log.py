@@ -1,4 +1,4 @@
-# Codex — проверка выборки консольного вывода без подключения к MCSManager.
+# Проверка выборки консольного вывода без подключения к MCSManager.
 from unittest import TestCase
 
 from src.console_log import command_excerpt

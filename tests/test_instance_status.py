@@ -1,4 +1,4 @@
-# Codex — имитация MCSManager и Telegram без реального управления сервером.
+# Имитация MCSManager и Telegram без реального управления сервером.
 import asyncio
 from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase

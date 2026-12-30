@@ -1,0 +1,18 @@
+# One user service template for Python apps in ~/PROJECT.
+[Unit]
+Description=Python application %i
+ConditionPathExists=%h/%i/main.py
+ConditionFileIsExecutable=%h/%i/.venv/bin/python
+
+[Service]
+Type=exec
+WorkingDirectory=%h/%i
+ExecStart=%h/%i/.venv/bin/python -u main.py
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

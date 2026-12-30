@@ -35,17 +35,18 @@ You will need [uv](https://docs.astral.sh/uv/), a Telegram bot token from [@BotF
 
 ### 1. Install dependencies
 
-Run this command from the repository root. The project selects Python 3.14 through [`.python-version`](.python-version).
+Run these commands from the repository root. The project selects Python 3.14 through [`.python-version`](.python-version).
 
 ```bash
 uv sync --locked
+uv run config.py
 ```
 
-The bot runs directly from source. uv installs the dependencies listed in `uv.lock`.
+The second command copies [`.env.example`](.env.example) and [`config.example.yaml`](config.example.yaml) to `.env` and `config.yaml`. Starting the bot also creates missing files. Both local files are ignored by Git. Existing files are never overwritten, so template updates must be applied manually.
 
 ### 2. Configure the panel connection
 
-Create a `.env` file next to [main.py](main.py) and replace the example values.
+Edit `.env` next to [main.py](main.py). Environment variables set by your shell or service manager take precedence.
 
 ```dotenv
 BOT_TOKEN=your_telegram_bot_token
@@ -66,11 +67,12 @@ MCS_DAEMON_ID=your_daemon_id
 
 ### 3. Configure access
 
-Set the following lists in [config.py](config.py). Replace both example identifiers before starting the bot.
+Edit `config.yaml` and keep all three keys. Use integers for Telegram IDs and quoted strings for UUIDs. The example below restricts console access to two commands.
 
-```python
-COOL_GUYS: list[int] = [123456789]
-INSTANCE_STRINGS: list[str] = ["0123456789abcdef0123456789abcdef"]
+```yaml
+COOL_GUYS: [123456789]
+INSTANCE_STRINGS: ["0123456789abcdef0123456789abcdef"]
+INSTANCE_WHITELIST_COMMANDS: [time, weather]
 ```
 
 - `COOL_GUYS` contains numeric Telegram user IDs. An empty list denies access to everyone.
@@ -86,7 +88,11 @@ INSTANCE_STRINGS: list[str] = ["0123456789abcdef0123456789abcdef"]
 uv run main.py
 ```
 
-Send `/start` in a private chat with the bot. Restart the process after changing `.env` or `config.py`.
+Send `/start` in a private chat with the bot. Restart the process after changing `.env` or `config.yaml`.
+
+### Upgrading from a Python configuration
+
+If you customized `config.py` on the server, save a private copy outside the repository **before the first pull**. Stash any uncommitted changes to that file with `git stash push -- config.py`. After updating, run the setup commands above and transfer the three lists from the backup to `config.yaml`. Keep your existing `.env`. Leave `config.py` unchanged on subsequent deployments.
 
 ## Usage
 

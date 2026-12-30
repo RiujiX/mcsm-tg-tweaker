@@ -1,4 +1,4 @@
-# Codex — обновление одной карточки инстанса до завершения запуска или остановки.
+# Обновление одной карточки инстанса до завершения запуска или остановки.
 import asyncio
 import logging
 
@@ -88,7 +88,7 @@ async def _monitor(message: Message, uuid: str, action: str | None):
 
 
 async def _read_instance(uuid: str) -> InstanceDetail:
-    # Codex — повторять безопасно только чтение статуса.
+    # Повторять безопасно только чтение статуса.
     for attempt in range(4):
         try:
             async with asyncio.timeout(5):

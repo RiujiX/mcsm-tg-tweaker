@@ -26,7 +26,7 @@ class MCSSDK:
             await cls.session.close()
             cls.session = None
 
-    # Codex — проверяем только доступность TCP-порта панели MCSManager.
+    # Проверяем только доступность TCP-порта панели MCSManager.
     @staticmethod
     async def Ping() -> bool:
         url = urlsplit(Settings.daemon_url)
@@ -44,7 +44,6 @@ class MCSSDK:
             raise ValueError("Daemon ID is not set!")
         return f"{endpoint}/?apikey={Settings.daemon_api_key}"
 
-    # TODO: Сюда можно было и кеш добавить как будто, но я не уверен, что это нужно. В любом случае, если кеш будет нужен, то его можно будет добавить в виде декоратора.
     @staticmethod
     async def GetInstanceList() -> list[InstanceDetail]:
         session = await MCSSDK._getSession()

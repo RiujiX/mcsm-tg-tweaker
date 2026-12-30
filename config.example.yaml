@@ -1,0 +1,22 @@
+# Telegram user IDs, e.g. [123456789, 987654321]. Empty denies all access.
+COOL_GUYS: []
+
+# MCSManager instance UUIDs, e.g. ["0123456789abcdef0123456789abcdef"].
+INSTANCE_STRINGS: []
+
+# Minecraft console commands available to every authorized user.
+# Remove privileged commands you do not need. Use [] to disable all commands.
+INSTANCE_WHITELIST_COMMANDS:
+  - op
+  - deop
+  - stop
+  - time
+  - weather
+  - gamemode
+  - difficulty
+  - whitelist
+  - ban
+  - pardon
+  - kick
+  - say
+  - me

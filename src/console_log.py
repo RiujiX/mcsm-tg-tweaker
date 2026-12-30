@@ -1,4 +1,3 @@
-# Codex добавил этот модуль для очистки консольных логов перед отправкой в Telegram.
 import re
 
 
@@ -14,7 +13,7 @@ def clean_console_log(text: str) -> str:
     return text.strip()
 
 
-# Codex — выбираем контекст последнего эха команды в общем логе MCSManager.
+# Выбираем контекст последнего эха команды в общем логе MCSManager.
 def command_excerpt(text: str, command: str) -> str:
     lines = []
     for line in clean_console_log(text).splitlines():

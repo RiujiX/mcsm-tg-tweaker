@@ -1,4 +1,4 @@
-import asyncio  # Codex — стандартная библиотека Python.
+import asyncio
 
 from aiogram import F, Bot, Router, html
 from aiogram.filters import Command, StateFilter
@@ -8,7 +8,7 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 from src.sdk import MCSSDK
 
 from config import INSTANCE_STRINGS
-from . import instance_status  # Codex — фоновые обновления карточек.
+from . import instance_status
 from src.console_log import command_excerpt
 from src.keyboards.base import BuildInstanceKeyboard, BuildInstanceManagerKeyboard
 from src.routers.states import BaseStates
@@ -86,11 +86,9 @@ async def handle_console_command(message: Message, state: FSMContext, bot: Bot):
         await message.answer("Ошибка: команда запрещена.", reply_markup=keyboard.as_markup())
         return
 
-    # Колхоз? - да. Работает всегда? - нет конечно. Но нормальное решение слишком сложное для этого мини проекта# Колхоз? - да. Работает всегда? - нет конечно. 
-    # Но нормальное решение слишком сложное для этого мини проекта, там идет разброс от доступа по RCON, что сильно идет в разрез задуманной простоты этого инструмента,
-    # вплоть до sendRichMessageDraft и MiniApp на вебсокетах реализации с стримингом консоли. Зачем? Чтобы опку выдать? ахвахв.
+    # Даём серверу время записать ответ в общий лог.
     await asyncio.sleep(0.15)
-    # Codex — из последних 10 КБ показываем только контекст команды.
+    # Из последних 10 КБ показываем только контекст команды.
     response = await MCSSDK.GetConsoleLog(instance_uuid, limit="10KB")
     log = command_excerpt(response.get("data") or "", command)
 

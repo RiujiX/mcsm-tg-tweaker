@@ -7,9 +7,10 @@ requires-python = ">=3.14"
 dependencies = [
     "aiogram>=3.34.0",
     "python-dotenv>=1.2.5",
+    "pyyaml>=6.0.2,<7",
     "termcolor>=3.4.0",
 ]
 
 [tool.uv]
-# Codex — run main.py directly without building a distribution.
+# Run main.py directly without building a distribution.
 package = false
